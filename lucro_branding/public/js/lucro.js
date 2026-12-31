@@ -57,12 +57,43 @@
       /lucro-home/.test(window.location.pathname)
     );
   }
+  // The widget DOM carries only random ids, so classify KPI tiles by their
+  // visible title for the dashboard CSS to color them.
+  function tagTiles() {
+    if (!document.body.classList.contains("lucro-dash")) return;
+    document
+      .querySelectorAll(".widget.number-widget-box:not([data-lucro-tile])")
+      .forEach(function (el) {
+        var node = el.querySelector(".widget-title");
+        var t = node ? node.textContent.trim() : "";
+        if (!t) return; // title renders late; retry on next mutation
+        var cls = /^Revenue/.test(t)
+          ? "revenue"
+          : /^EBITDA Margin/.test(t)
+            ? "margin"
+            : /^EBITDA/.test(t)
+              ? "ebitda"
+              : /^Volume/.test(t)
+                ? "volume"
+                : /^ASP/.test(t)
+                  ? "asp"
+                  : /^Payables/.test(t)
+                    ? "payables"
+                    : /^Pending Approvals/.test(t)
+                      ? "approvals"
+                      : "";
+        if (cls) el.classList.add("lucro-tile-" + cls);
+        el.setAttribute("data-lucro-tile", cls || "plain");
+      });
+  }
   function watchAppTitle() {
     renameApp();
     dashClass();
+    tagTiles();
     new MutationObserver(function () {
       renameApp();
       dashClass();
+      tagTiles();
     }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") {

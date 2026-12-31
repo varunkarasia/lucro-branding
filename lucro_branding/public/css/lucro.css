@@ -246,32 +246,32 @@ body.lucro-dash .widget.number-widget-box .number-card .number {
 }
 
 /* --- tier 1: Revenue — full-color teal gradient tiles --- */
-body.lucro-dash .widget.number-widget-box[data-widget-name^="Revenue"] {
+body.lucro-dash .widget.number-widget-box.lucro-tile-revenue {
   background: linear-gradient(135deg, #0f8894 0%, #0a606a 70%);
   border: 0;
   box-shadow: 0 8px 22px rgba(10, 96, 106, 0.3);
 }
-body.lucro-dash .widget.number-widget-box[data-widget-name^="Revenue"] .widget-title {
+body.lucro-dash .widget.number-widget-box.lucro-tile-revenue .widget-title {
   color: rgba(255, 255, 255, 0.78);
 }
-body.lucro-dash .widget.number-widget-box[data-widget-name^="Revenue"] .number {
+body.lucro-dash .widget.number-widget-box.lucro-tile-revenue .number {
   color: #fff !important;
   font-size: 32px;
 }
 
 /* --- tier 2: EBITDA — deep navy tiles --- */
-body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA —"] {
+body.lucro-dash .widget.number-widget-box.lucro-tile-ebitda {
   background: linear-gradient(135deg, #0a3a42 0%, #032f36 70%);
   border: 0;
   box-shadow: 0 6px 18px rgba(3, 47, 54, 0.28);
 }
-body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA —"] .widget-title {
+body.lucro-dash .widget.number-widget-box.lucro-tile-ebitda .widget-title {
   color: rgba(255, 255, 255, 0.72);
 }
-body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA —"] .number {
+body.lucro-dash .widget.number-widget-box.lucro-tile-ebitda .number {
   color: #fff !important;
 }
-body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA —"] .number::after {
+body.lucro-dash .widget.number-widget-box.lucro-tile-ebitda .number::after {
   content: " Cr";
   font-size: 13px;
   font-weight: 600;
@@ -279,10 +279,10 @@ body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA —"] .numbe
 }
 
 /* --- tier 3: Margin — white tile, lime bar, % suffix --- */
-body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA Margin"] {
+body.lucro-dash .widget.number-widget-box.lucro-tile-margin {
   border-left-color: #a5c42f;
 }
-body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA Margin"] .number::after {
+body.lucro-dash .widget.number-widget-box.lucro-tile-margin .number::after {
   content: "%";
   font-size: 14px;
   font-weight: 700;
@@ -291,13 +291,13 @@ body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA Margin"] .nu
 }
 
 /* --- volume & price: unit suffixes --- */
-body.lucro-dash .widget.number-widget-box[data-widget-name^="Volume"] .number::after {
+body.lucro-dash .widget.number-widget-box.lucro-tile-volume .number::after {
   content: " MT";
   font-size: 13px;
   font-weight: 600;
   color: #5b6b6e;
 }
-body.lucro-dash .widget.number-widget-box[data-widget-name^="ASP"] .number::after {
+body.lucro-dash .widget.number-widget-box.lucro-tile-asp .number::after {
   content: " /MT";
   font-size: 13px;
   font-weight: 600;
@@ -305,10 +305,10 @@ body.lucro-dash .widget.number-widget-box[data-widget-name^="ASP"] .number::afte
 }
 
 /* --- working capital: payables flagged coral, approvals lime --- */
-body.lucro-dash .widget.number-widget-box[data-widget-name^="Payables"] {
+body.lucro-dash .widget.number-widget-box.lucro-tile-payables {
   border-left-color: #f8876e;
 }
-body.lucro-dash .widget.number-widget-box[data-widget-name^="Pending Approvals"] {
+body.lucro-dash .widget.number-widget-box.lucro-tile-approvals {
   border-left-color: #a5c42f;
 }
 
