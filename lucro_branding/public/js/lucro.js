@@ -54,7 +54,9 @@
   function dashClass() {
     document.body.classList.toggle(
       "lucro-dash",
-      /\/(lucro-home|approvals)$/.test(window.location.pathname)
+      /\/(lucro-home|approvals|accounts-desk|branch-ops|stores)$/.test(
+        window.location.pathname
+      )
     );
   }
   // The widget DOM carries only random ids, so classify KPI tiles by their
@@ -87,7 +89,7 @@
                           ? "od"
                           : /^Open Approvals/.test(t)
                             ? "good"
-                            : /^(Waiting|Oldest)/.test(t)
+                            : /^(Waiting|Oldest|Overdue)/.test(t)
                               ? "warn"
                               : /^Cleared Today/.test(t)
                                 ? "ok"
