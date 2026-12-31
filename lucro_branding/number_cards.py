@@ -122,28 +122,51 @@ def _ebitda(company=None):
                "income tax")
     profit = 0.0
     addbacks = 0.0
+    income = 0.0
     for root_type, name, account_type, credit_minus_debit in rows:
         amt = credit_minus_debit or 0
         profit += amt  # income is credit-positive, expenses net negative
+        if root_type == "Income":
+            income += amt
         is_addback = account_type == "Depreciation" or any(k in (name or "") for k in ADDBACK)
         if root_type == "Expense" and is_addback:
             addbacks += -amt  # expense balances are debit-positive
-    return profit + addbacks
+    return profit + addbacks, income
 
 
 @frappe.whitelist()
 def ebitda_cr_lppl():
-    return round(_ebitda(LPPL) / 1e7, 2)
+    return round(_ebitda(LPPL)[0] / 1e7, 2)
 
 
 @frappe.whitelist()
 def ebitda_cr_tattva():
-    return round(_ebitda(TTV) / 1e7, 2)
+    return round(_ebitda(TTV)[0] / 1e7, 2)
 
 
 @frappe.whitelist()
 def ebitda_cr_consolidated():
-    return round(_ebitda() / 1e7, 2)
+    return round(_ebitda()[0] / 1e7, 2)
+
+
+def _ebitda_pct(company=None):
+    ebitda, income = _ebitda(company)
+    return round(ebitda / income * 100, 1) if income else 0
+
+
+@frappe.whitelist()
+def ebitda_pct_lppl():
+    return _ebitda_pct(LPPL)
+
+
+@frappe.whitelist()
+def ebitda_pct_tattva():
+    return _ebitda_pct(TTV)
+
+
+@frappe.whitelist()
+def ebitda_pct_consolidated():
+    return _ebitda_pct()
 
 
 @frappe.whitelist()
