@@ -1,0 +1,194 @@
+/* Zoho-Books-style skin for the ERPNext desk.
+   Loaded ONLY on preprod* hosts by lucro.js — live sites keep the plain
+   Lucro theme. Loads after lucro.css, so overrides need equal weight. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --zb-navy: #21263c;
+  --zb-navy-2: #2b3152;
+  --zb-blue: #408dfb;
+  --zb-blue-dark: #2b7aed;
+  --zb-border: #e6e9f2;
+  --zb-text: #32425f;
+
+  /* Put Frappe's blue ramp back to real blues (lucro.css remaps it to teal) */
+  --blue-50: #f0f6ff;
+  --blue-100: #dcebfe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #408dfb;
+  --blue-600: #2b7aed;
+  --blue-700: #1d6ad8;
+  --blue-800: #1e55af;
+  --blue-900: #1e478a;
+}
+
+body {
+  --primary: var(--zb-blue);
+  --primary-color: var(--zb-blue);
+  font-family: "Inter", "Plus Jakarta Sans", sans-serif;
+}
+
+/* ---- Top navbar: white, like Zoho Books ---- */
+.navbar,
+header.desktop-navbar {
+  background: #fff !important;
+  border-bottom: 1px solid var(--zb-border);
+  box-shadow: none;
+}
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .es-icon {
+  color: var(--zb-text) !important;
+  fill: var(--zb-text) !important;
+}
+.navbar .search-bar,
+.navbar input {
+  background: #f4f6fb !important;
+  border: 1px solid var(--zb-border) !important;
+  border-radius: 6px;
+}
+
+/* ---- Left sidebar: Zoho navy ---- */
+.body-sidebar-container,
+.body-sidebar {
+  background: var(--zb-navy) !important;
+  border-right: none !important;
+}
+.body-sidebar .sidebar-item-label,
+.body-sidebar .item-anchor,
+.body-sidebar .header-subtitle {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+.body-sidebar .header-title {
+  color: #fff !important;
+  font-weight: 600;
+}
+.body-sidebar svg,
+.body-sidebar .icon,
+.body-sidebar [class*="text-ink-gray"] {
+  color: rgba(255, 255, 255, 0.78) !important;
+  stroke: currentColor;
+}
+/* workspace / app icons are img SVGs with dark strokes — invert on navy */
+.body-sidebar img,
+.body-sidebar .sidebar-item-icon img {
+  filter: brightness(0) invert(1) opacity(0.85) !important;
+}
+/* …but the app logo tile in the header is a solid colored icon: keep it */
+.body-sidebar .header-logo img {
+  filter: none !important;
+  border-radius: 6px;
+}
+.body-sidebar .sidebar-item-icon {
+  background: transparent !important;
+}
+.body-sidebar .standard-sidebar-item,
+.body-sidebar .sidebar-item-container .item-anchor {
+  border-radius: 6px;
+}
+.body-sidebar .standard-sidebar-item:hover,
+.body-sidebar .sidebar-item-container:hover,
+.body-sidebar .item-anchor:hover,
+.body-sidebar .sidebar-header:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-radius: 6px;
+}
+.body-sidebar .standard-sidebar-item.selected,
+.body-sidebar .standard-sidebar-item.active-sidebar,
+.body-sidebar .sidebar-item-container.selected,
+.body-sidebar .desk-sidebar-item.selected {
+  background: var(--zb-blue) !important;
+  border-radius: 6px;
+}
+.body-sidebar .standard-sidebar-item.selected .sidebar-item-label,
+.body-sidebar .standard-sidebar-item.selected svg,
+.body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-label,
+.body-sidebar .standard-sidebar-item.active-sidebar svg,
+.body-sidebar .sidebar-item-container.selected .sidebar-item-label,
+.body-sidebar .sidebar-item-container.selected svg {
+  color: #fff !important;
+}
+/* sidebar scrollbar + footer on navy */
+.body-sidebar ::-webkit-scrollbar,
+.body-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.body-sidebar ::-webkit-scrollbar-thumb,
+.body-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+}
+.body-sidebar .body-sidebar-bottom,
+.body-sidebar .body-sidebar-bottom * {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+.body-sidebar kbd,
+.body-sidebar .keyboard-shortcut {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.7);
+  border: none;
+}
+.body-sidebar .collapse-sidebar-link {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ---- Buttons: Zoho blue ---- */
+.btn {
+  border-radius: 6px;
+}
+.btn-primary {
+  background-color: var(--zb-blue) !important;
+  border-color: var(--zb-blue) !important;
+  font-weight: 500;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--zb-blue-dark) !important;
+  border-color: var(--zb-blue-dark) !important;
+}
+.for-login .btn-login {
+  background-color: var(--zb-blue) !important;
+}
+
+/* ---- Content: airy white with soft cards ---- */
+.page-head {
+  background: #fff;
+  border-bottom: 1px solid #eef1f7;
+}
+.widget,
+.number-widget-box,
+.dashboard-widget-box,
+.links-widget-box {
+  border: 1px solid var(--zb-border) !important;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.widget:hover {
+  box-shadow: 0 2px 10px rgba(33, 38, 60, 0.08);
+}
+
+/* ---- List views: Zoho-ish table feel ---- */
+.list-row-head {
+  background: #fafbfe !important;
+  border-bottom: 1px solid var(--zb-border);
+}
+.list-row:hover,
+.list-row-container:hover {
+  background: #f5f9ff !important;
+}
+.list-row {
+  border-bottom: 1px solid #eef1f7;
+}
+
+/* Neutralise lucro.css teal hue-shift on app tiles for the Zoho skin
+   (sidebar imgs handled above with invert) */
+img.app-icon,
+.app-logo img,
+img.app-logo {
+  filter: none;
+}
