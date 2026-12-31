@@ -54,6 +54,16 @@ body {
   filter: none !important;
 }
 
+/* Sidebar header tile: custom sidebars (Lucro) have no app logo, so the
+   desk falls back to a letter avatar — show the Lucro mark instead */
+.body-sidebar .header-logo .icon-container {
+  background: #fff url("/assets/lucro_branding/images/lucro-mark.png") center/78% no-repeat !important;
+  border-radius: 8px;
+}
+.body-sidebar .header-logo .icon-container svg {
+  display: none;
+}
+
 /* Primary buttons */
 .btn-primary {
   background-color: var(--lucro-teal) !important;
