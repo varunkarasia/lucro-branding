@@ -1,16 +1,16 @@
 /* Lucro branding: runtime overrides for values Frappe hardcodes in JS,
-   plus the preprod-only Zoho-Books skin. */
+   the preprod/staging Zoho-layout skin, and the house login hero. */
 
 (function () {
-  // The Zoho-style skin runs on the test benches (preprod + staging);
-  // erp.lucro.in keeps the plain Lucro theme.
+  // The Zoho-layout skin is scoped to the test benches (preprod + staging);
+  // erp.lucro.co.in keeps the plain Lucro theme.
   var zoho = /^(preprod|staging)/.test(window.location.hostname);
 
   if (zoho && !document.getElementById("zoho-skin")) {
     var l = document.createElement("link");
     l.id = "zoho-skin";
     l.rel = "stylesheet";
-    l.href = "/assets/lucro_branding/css/zoho_skin.css?v=4";
+    l.href = "/assets/lucro_branding/css/zoho_skin.css?v=5";
     (document.head || document.documentElement).appendChild(l);
   }
 
@@ -23,4 +23,32 @@
       setTimeout(apply, 50);
     }
   })();
+
+  // Split login, same as the other Lucro apps: teal hero on the left,
+  // the sign-in card on the white right half. CSS lives in lucro.css.
+  function loginHero() {
+    if (!document.body || !document.querySelector(".for-login")) return;
+    if (document.querySelector(".lucro-hero")) return;
+    document.body.classList.add("lucro-auth-split");
+    var h = document.createElement("section");
+    h.className = "lucro-hero";
+    h.innerHTML =
+      '<img src="/assets/lucro_branding/images/lucro-logo-white.png" alt="Lucro">' +
+      '<div class="suite-tag">Lucro ERP</div>' +
+      "<h1>The whole business, one ledger.</h1>" +
+      "<p>Accounts, stock, production and GST compliance for Lucro PlasteCycle " +
+      "and Tattva Enterprises — in one place.</p>" +
+      "<ol>" +
+      "<li>Invoices and payments, branch-wise across 11 GSTINs</li>" +
+      "<li>Stock and production, from sorting to recycled granules</li>" +
+      "<li>Maker–checker approval on every voucher</li>" +
+      "<li>GST returns and e-invoicing built in</li>" +
+      "</ol>";
+    document.body.appendChild(h);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loginHero);
+  } else {
+    loginHero();
+  }
 })();

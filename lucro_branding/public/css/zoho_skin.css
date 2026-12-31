@@ -154,45 +154,8 @@ header.desktop-navbar {
   background-color: var(--zb-blue-dark) !important;
   border-color: var(--zb-blue-dark) !important;
 }
-.for-login .btn-login {
-  background-color: var(--zb-blue) !important;
-  border-color: var(--zb-blue) !important;
-  border-radius: 6px;
-  font-weight: 500;
-}
-.for-login .btn-login:hover {
-  background-color: var(--zb-blue-dark) !important;
-}
-
-/* ---- Login page: Zoho-style light canvas with a soft white card ---- */
-body.for-login,
-.for-login .page_content {
-  background: #f4f6fb;
-  font-family: "Inter", "Plus Jakarta Sans", sans-serif;
-}
-.for-login .page-card,
-.for-login .login-content {
-  background: #fff;
-  border: 1px solid var(--zb-border);
-  border-radius: 10px;
-  box-shadow: 0 4px 18px rgba(33, 38, 60, 0.07);
-}
-.for-login .page-card-head h4,
-.for-login .page-card-head {
-  color: var(--zb-text);
-}
-.for-login input.form-control {
-  background: #fff;
-  border: 1px solid var(--zb-border);
-  border-radius: 6px;
-}
-.for-login input.form-control:focus {
-  border-color: var(--zb-blue);
-  box-shadow: 0 0 0 2px rgba(15, 102, 115, 0.2);
-}
-.for-login a {
-  color: #0f6673;
-}
+/* (Login/auth pages are styled brand-wide in lucro.css — the house split
+   login shared with the other Lucro apps — so this skin leaves them alone.) */
 
 /* ---- Content: airy white with soft cards ---- */
 .page-head {
