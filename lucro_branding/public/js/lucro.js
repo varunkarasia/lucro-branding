@@ -2,15 +2,15 @@
    plus the preprod-only Zoho-Books skin. */
 
 (function () {
-  // The Zoho-style skin is an experiment scoped to preprod hosts only;
-  // erp.lucro.in and staging keep the plain Lucro theme.
-  var zoho = /^preprod/.test(window.location.hostname);
+  // The Zoho-style skin runs on the test benches (preprod + staging);
+  // erp.lucro.in keeps the plain Lucro theme.
+  var zoho = /^(preprod|staging)/.test(window.location.hostname);
 
   if (zoho && !document.getElementById("zoho-skin")) {
     var l = document.createElement("link");
     l.id = "zoho-skin";
     l.rel = "stylesheet";
-    l.href = "/assets/lucro_branding/css/zoho_skin.css?v=2";
+    l.href = "/assets/lucro_branding/css/zoho_skin.css?v=3";
     (document.head || document.documentElement).appendChild(l);
   }
 
