@@ -81,19 +81,89 @@
                     ? "payables"
                     : /^Pending Approvals/.test(t)
                       ? "approvals"
-                      : "";
+                      : /^Bank & Cash/.test(t)
+                        ? "bank"
+                        : /^OD\/CC/.test(t)
+                          ? "od"
+                          : "";
         if (cls) el.classList.add("lucro-tile-" + cls);
         el.setAttribute("data-lucro-tile", cls || "plain");
       });
   }
+  // Period + branch filter bar for the dashboard. The choice is stored as a
+  // user default server-side; cards and charts compute over it, so changing
+  // it reloads the page.
+  function controlBar() {
+    var existing = document.getElementById("lucro-period");
+    if (!document.body.classList.contains("lucro-dash")) {
+      if (existing) existing.remove();
+      return;
+    }
+    if (existing) return;
+    var host = document.querySelector(".layout-main-section");
+    if (!host || !window.frappe || !frappe.xcall) return;
+    var bar = document.createElement("div");
+    bar.id = "lucro-period";
+    var opts = [
+      ["fy", "This FY"],
+      ["quarter", "This Quarter"],
+      ["month", "This Month"],
+      ["last_month", "Last Month"],
+    ];
+    bar.innerHTML =
+      '<span class="lucro-period-label">Period</span>' +
+      opts
+        .map(function (o) {
+          return '<button type="button" data-p="' + o[0] + '">' + o[1] + "</button>";
+        })
+        .join("") +
+      '<span class="lucro-period-label" style="margin-left:18px">Branch</span>' +
+      '<select id="lucro-branch"><option value="">All branches</option></select>';
+    host.prepend(bar);
+    frappe
+      .xcall("lucro_branding.number_cards.get_dash_state")
+      .then(function (st) {
+        bar.querySelectorAll("button").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.p === st.period);
+        });
+        var sel = bar.querySelector("#lucro-branch");
+        (st.branches || []).forEach(function (br) {
+          var o = document.createElement("option");
+          o.value = br;
+          o.textContent = br;
+          if (br === st.branch) o.selected = true;
+          sel.appendChild(o);
+        });
+      });
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      frappe
+        .xcall("lucro_branding.number_cards.set_dash_period", { period: b.dataset.p })
+        .then(function () {
+          window.location.reload();
+        });
+    });
+    bar.addEventListener("change", function (e) {
+      if (e.target.id !== "lucro-branch") return;
+      frappe
+        .xcall("lucro_branding.number_cards.set_dash_branch", { branch: e.target.value })
+        .then(function () {
+          window.location.reload();
+        });
+    });
+  }
+
   function watchAppTitle() {
     renameApp();
     dashClass();
     tagTiles();
+    controlBar();
     new MutationObserver(function () {
       renameApp();
       dashClass();
       tagTiles();
+      controlBar();
     }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") {

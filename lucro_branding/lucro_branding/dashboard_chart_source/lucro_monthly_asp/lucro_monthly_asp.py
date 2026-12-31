@@ -1,11 +1,8 @@
 import frappe
-from frappe.utils.dashboard import cache_source
-
 from lucro_branding.number_cards import LPPL, TTV, monthly_weight_sales
 
 
 @frappe.whitelist()
-@cache_source
 def get_data(
     chart_name=None,
     chart=None,
@@ -26,8 +23,9 @@ def get_data(
     labels = [frappe.utils.formatdate(m + "-01", "MMM YY") for m in months]
 
     def asp(entry):
+        # INR per Kg, ex-GST
         mt, value = entry
-        return round(value / mt) if mt else 0
+        return round(value / (mt * 1000), 2) if mt else 0
 
     datasets = [
         {"name": name, "values": [asp(s.get(m, [0, 0])) for m in months]}

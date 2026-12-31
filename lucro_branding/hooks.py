@@ -11,10 +11,10 @@ app_logo_url = "/assets/lucro_branding/images/lucro-logo.png"
 # Injected on every desk + website page.
 # Bump ?v= on every CSS change — plain (non-bundle) assets get year-long
 # cache headers, so without this browsers keep stale styles indefinitely.
-app_include_css = ["/assets/lucro_branding/css/lucro.css?v=12"]
-web_include_css = ["/assets/lucro_branding/css/lucro.css?v=12"]
-app_include_js = ["/assets/lucro_branding/js/lucro.js?v=12"]
-web_include_js = ["/assets/lucro_branding/js/lucro.js?v=12"]
+app_include_css = ["/assets/lucro_branding/css/lucro.css?v=13"]
+web_include_css = ["/assets/lucro_branding/css/lucro.css?v=13"]
+app_include_js = ["/assets/lucro_branding/js/lucro.js?v=13"]
+web_include_js = ["/assets/lucro_branding/js/lucro.js?v=13"]
 
 # Login page + navbar branding
 website_context = {

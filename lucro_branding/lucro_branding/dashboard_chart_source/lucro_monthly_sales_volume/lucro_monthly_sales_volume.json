@@ -1,0 +1,8 @@
+{
+ "doctype": "Dashboard Chart Source",
+ "idx": 0,
+ "module": "Lucro Branding",
+ "name": "Lucro Monthly Sales Volume",
+ "source_name": "Lucro Monthly Sales Volume",
+ "timeseries": 1
+}

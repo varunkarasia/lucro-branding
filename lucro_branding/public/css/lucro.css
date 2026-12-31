@@ -318,11 +318,79 @@ body.lucro-dash .widget.number-widget-box.lucro-tile-volume .number::after {
   font-weight: 600;
   color: #5b6b6e;
 }
+body.lucro-dash .widget.number-widget-box.lucro-tile-asp .number::before {
+  content: "\20b9 ";
+}
 body.lucro-dash .widget.number-widget-box.lucro-tile-asp .number::after {
-  content: " /MT";
+  content: " /Kg";
   font-size: 13px;
   font-weight: 600;
   color: #5b6b6e;
+}
+
+/* method-backed money tiles return plain numbers in Cr — affix them */
+body.lucro-dash .widget.number-widget-box.lucro-tile-revenue .number::before,
+body.lucro-dash .widget.number-widget-box.lucro-tile-ebitda .number::before,
+body.lucro-dash .widget.number-widget-box.lucro-tile-bank .number::before,
+body.lucro-dash .widget.number-widget-box.lucro-tile-od .number::before {
+  content: "\20b9 ";
+}
+body.lucro-dash .widget.number-widget-box.lucro-tile-revenue .number::after,
+body.lucro-dash .widget.number-widget-box.lucro-tile-bank .number::after,
+body.lucro-dash .widget.number-widget-box.lucro-tile-od .number::after {
+  content: " Cr";
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+body.lucro-dash .widget.number-widget-box.lucro-tile-od {
+  border-left-color: #f8876e;
+}
+
+/* the period + branch filter bar */
+body.lucro-dash #lucro-period {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px 4px 4px;
+}
+body.lucro-dash #lucro-period .lucro-period-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5b6b6e;
+}
+body.lucro-dash #lucro-period button {
+  border: 1px solid #cfdfe0;
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #28444a;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+body.lucro-dash #lucro-period button:hover {
+  border-color: #0f8894;
+}
+body.lucro-dash #lucro-period button.active {
+  background: linear-gradient(135deg, #0f8894, #0a606a);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(15, 136, 148, 0.3);
+}
+body.lucro-dash #lucro-period select {
+  border: 1px solid #cfdfe0;
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #28444a;
+  cursor: pointer;
 }
 
 /* --- working capital: payables flagged coral, approvals lime --- */

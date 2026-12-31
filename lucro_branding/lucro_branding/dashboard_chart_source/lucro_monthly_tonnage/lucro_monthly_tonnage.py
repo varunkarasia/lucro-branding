@@ -1,11 +1,8 @@
 import frappe
-from frappe.utils.dashboard import cache_source
-
 from lucro_branding.number_cards import LPPL, TTV, monthly_weight_sales
 
 
 @frappe.whitelist()
-@cache_source
 def get_data(
     chart_name=None,
     chart=None,
