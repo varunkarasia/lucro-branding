@@ -48,6 +48,14 @@ header.desktop-navbar {
   color: var(--zb-text) !important;
   fill: var(--zb-text) !important;
 }
+/* white navbar here → color wordmark instead of the white one */
+#brand-logo,
+.navbar-home img {
+  content: url("/assets/lucro_branding/images/lucro-logo.png");
+  height: 26px;
+  width: auto;
+  filter: none !important;
+}
 .navbar .search-bar,
 .navbar input {
   background: #f4f6fb !important;

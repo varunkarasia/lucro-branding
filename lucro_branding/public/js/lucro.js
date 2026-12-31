@@ -10,7 +10,7 @@
     var l = document.createElement("link");
     l.id = "zoho-skin";
     l.rel = "stylesheet";
-    l.href = "/assets/lucro_branding/css/zoho_skin.css?v=5";
+    l.href = "/assets/lucro_branding/css/zoho_skin.css?v=6";
     (document.head || document.documentElement).appendChild(l);
   }
 

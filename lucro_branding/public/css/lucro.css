@@ -44,6 +44,16 @@ body {
   fill: #fff !important;
 }
 
+/* Navbar brand logo (desk) — replace the Frappe cube with the Lucro
+   wordmark; white variant on the teal navbar */
+#brand-logo,
+.navbar-home img {
+  content: url("/assets/lucro_branding/images/lucro-logo-white.png");
+  height: 26px;
+  width: auto;
+  filter: none !important;
+}
+
 /* Primary buttons */
 .btn-primary {
   background-color: var(--lucro-teal) !important;
