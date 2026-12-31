@@ -7,24 +7,26 @@
 :root,
 [data-theme="light"],
 [data-theme="dark"] {
-  --zb-navy: #21263c;
-  --zb-navy-2: #2b3152;
-  --zb-blue: #408dfb;
-  --zb-blue-dark: #2b7aed;
-  --zb-border: #e6e9f2;
-  --zb-text: #32425f;
+  /* Zoho layout, Lucro colors: dark-teal sidebar, teal actions, lime accent */
+  --zb-navy: #022f36;
+  --zb-navy-2: #064650;
+  --zb-blue: #00444e;
+  --zb-blue-dark: #032f36;
+  --zb-lime: #a5c42f;
+  --zb-border: #e3eaea;
+  --zb-text: #28444a;
 
-  /* Put Frappe's blue ramp back to real blues (lucro.css remaps it to teal) */
-  --blue-50: #f0f6ff;
-  --blue-100: #dcebfe;
-  --blue-200: #bfdbfe;
-  --blue-300: #93c5fd;
-  --blue-400: #60a5fa;
-  --blue-500: #408dfb;
-  --blue-600: #2b7aed;
-  --blue-700: #1d6ad8;
-  --blue-800: #1e55af;
-  --blue-900: #1e478a;
+  /* Frappe's blue token ramp stays on the Lucro teal ramp (as lucro.css) */
+  --blue-50: #f2f8f8;
+  --blue-100: #e4efef;
+  --blue-200: #c7dfe0;
+  --blue-300: #93bec0;
+  --blue-400: #4f9298;
+  --blue-500: #0f6673;
+  --blue-600: #0a5560;
+  --blue-700: #00444e;
+  --blue-800: #063a42;
+  --blue-900: #032f36;
 }
 
 body {
@@ -102,7 +104,7 @@ header.desktop-navbar {
 .body-sidebar .standard-sidebar-item.active-sidebar,
 .body-sidebar .sidebar-item-container.selected,
 .body-sidebar .desk-sidebar-item.selected {
-  background: var(--zb-blue) !important;
+  background: var(--zb-lime) !important;
   border-radius: 6px;
 }
 .body-sidebar .standard-sidebar-item.selected .sidebar-item-label,
@@ -111,7 +113,8 @@ header.desktop-navbar {
 .body-sidebar .standard-sidebar-item.active-sidebar svg,
 .body-sidebar .sidebar-item-container.selected .sidebar-item-label,
 .body-sidebar .sidebar-item-container.selected svg {
-  color: #fff !important;
+  color: #032f36 !important;
+  font-weight: 600;
 }
 /* sidebar scrollbar + footer on navy */
 .body-sidebar ::-webkit-scrollbar,
@@ -185,10 +188,10 @@ body.for-login,
 }
 .for-login input.form-control:focus {
   border-color: var(--zb-blue);
-  box-shadow: 0 0 0 2px rgba(64, 141, 251, 0.18);
+  box-shadow: 0 0 0 2px rgba(15, 102, 115, 0.2);
 }
 .for-login a {
-  color: var(--zb-blue);
+  color: #0f6673;
 }
 
 /* ---- Content: airy white with soft cards ---- */
@@ -215,16 +218,11 @@ body.for-login,
 }
 .list-row:hover,
 .list-row-container:hover {
-  background: #f5f9ff !important;
+  background: #f2f8f8 !important;
 }
 .list-row {
   border-bottom: 1px solid #eef1f7;
 }
 
-/* Neutralise lucro.css teal hue-shift on app tiles for the Zoho skin
-   (sidebar imgs handled above with invert) */
-img.app-icon,
-.app-logo img,
-img.app-logo {
-  filter: none;
-}
+/* App tiles keep lucro.css's teal hue-shift (sidebar imgs are inverted
+   above for the dark background). */
