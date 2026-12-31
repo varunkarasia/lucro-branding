@@ -53,6 +53,43 @@ def _weight_sales(company=None, eliminate_interco=False):
     return mt, value
 
 
+def monthly_weight_sales(company=None, eliminate_interco=False):
+    """Ordered {"YYYY-MM": [tonnes, ex-GST value]} for the current FY."""
+    start, end = _fy_bounds()
+    conditions = ""
+    values = {"start": start, "end": end}
+    if company:
+        conditions += " and si.company = %(company)s"
+        values["company"] = company
+    if eliminate_interco:
+        conditions += (
+            " and si.customer not in"
+            " (select name from `tabCustomer` where is_internal_customer = 1)"
+        )
+    rows = frappe.db.sql(
+        f"""
+        select date_format(si.posting_date, '%%Y-%%m') as month,
+               sii.stock_uom, sum(sii.stock_qty), sum(sii.base_net_amount)
+        from `tabSales Invoice Item` sii
+        join `tabSales Invoice` si on si.name = sii.parent
+        where si.docstatus = 1
+          and si.posting_date between %(start)s and %(end)s
+          {conditions}
+        group by month, sii.stock_uom
+        order by month
+        """,
+        values,
+    )
+    out = {}
+    for month, uom, qty, amt in rows:
+        mt, value = out.setdefault(month, [0.0, 0.0])
+        factor = WEIGHT_UOMS.get(uom, 0)
+        out[month][0] = mt + (qty or 0) * factor
+        if uom in WEIGHT_UOMS:
+            out[month][1] = value + (amt or 0)
+    return out
+
+
 @frappe.whitelist()
 def sales_mt_lppl():
     return round(_weight_sales(company=LPPL)[0], 2)
