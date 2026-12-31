@@ -98,6 +98,54 @@ def monthly_weight_sales(company=None, eliminate_interco=False):
     return out
 
 
+def _ebitda(company=None):
+    """FY EBITDA in INR from the GL: net profit of Income/Expense accounts
+    plus add-backs (depreciation, amortisation, interest/finance costs,
+    income tax). GST is a balance-sheet item and is untouched."""
+    start, end = _fy_bounds()
+    companies = [company] if company else [LPPL, TTV]
+    rows = frappe.db.sql(
+        """
+        select a.root_type, lower(a.account_name), a.account_type,
+               sum(gle.credit - gle.debit)
+        from `tabGL Entry` gle
+        join `tabAccount` a on a.name = gle.account
+        where gle.company in %(companies)s
+          and gle.is_cancelled = 0
+          and gle.posting_date between %(start)s and %(end)s
+          and a.root_type in ('Income', 'Expense')
+        group by a.name
+        """,
+        {"companies": companies, "start": start, "end": end},
+    )
+    ADDBACK = ("depreciat", "amortis", "amortiz", "interest", "finance cost",
+               "income tax")
+    profit = 0.0
+    addbacks = 0.0
+    for root_type, name, account_type, credit_minus_debit in rows:
+        amt = credit_minus_debit or 0
+        profit += amt  # income is credit-positive, expenses net negative
+        is_addback = account_type == "Depreciation" or any(k in (name or "") for k in ADDBACK)
+        if root_type == "Expense" and is_addback:
+            addbacks += -amt  # expense balances are debit-positive
+    return profit + addbacks
+
+
+@frappe.whitelist()
+def ebitda_cr_lppl():
+    return round(_ebitda(LPPL) / 1e7, 2)
+
+
+@frappe.whitelist()
+def ebitda_cr_tattva():
+    return round(_ebitda(TTV) / 1e7, 2)
+
+
+@frappe.whitelist()
+def ebitda_cr_consolidated():
+    return round(_ebitda() / 1e7, 2)
+
+
 @frappe.whitelist()
 def sales_mt_lppl():
     return round(_weight_sales(company=LPPL)[0], 2)
