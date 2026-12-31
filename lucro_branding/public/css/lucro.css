@@ -239,6 +239,27 @@ body.lucro-dash .layout-main-section {
   padding: 8px 18px 28px;
 }
 
+/* use the whole screen: the workspace is otherwise clamped to a narrow
+   centered column, leaving a sea of blank space on wide monitors */
+body.lucro-dash #page-Workspaces .container,
+body.lucro-dash #page-Workspaces .page-wrapper,
+body.lucro-dash .editor-js-container,
+body.lucro-dash #editorjs,
+body.lucro-dash .codex-editor,
+body.lucro-dash .desk-page.page-main-content {
+  max-width: none !important;
+  width: 100% !important;
+}
+body.lucro-dash #page-Workspaces .container {
+  padding-left: 16px;
+  padding-right: 24px;
+}
+/* editorjs pads 300px of nothing at the bottom */
+body.lucro-dash .codex-editor__redactor {
+  padding-bottom: 48px !important;
+  max-width: none !important;
+}
+
 /* every KPI number bigger on the dashboard */
 body.lucro-dash .widget.number-widget-box .widget-body .number,
 body.lucro-dash .widget.number-widget-box .number-card .number {
