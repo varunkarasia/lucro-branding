@@ -30,7 +30,7 @@
   function renameApp(root) {
     (root || document)
       .querySelectorAll(
-        ".body-sidebar .header-title, .app-switcher-dropdown .app-title, .navbar .app-title"
+        ".body-sidebar .header-title, .body-sidebar .header-subtitle, .app-switcher-dropdown .app-title, .navbar .app-title"
       )
       .forEach(function (el) {
         if (el.textContent.trim() === "ERPNext") el.textContent = "Lucro ERP";
