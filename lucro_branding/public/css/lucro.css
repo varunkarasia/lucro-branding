@@ -164,6 +164,83 @@ body.lucro-auth-split .navbar { display: none; }
 }
 .for-login a { color: #0a606a; }
 
+/* =====================  Lucro Home workspace polish  ===================== */
+
+/* section headers injected by the workspace builder (.lucro-sec) */
+.lucro-sec {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 7px;
+  color: #032f36;
+  letter-spacing: -0.01em;
+}
+.lucro-sec::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #a5c42f, #0f8894);
+}
+.lucro-sec-sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #7a8a8d;
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+
+/* number cards: accent bar, soft gradient, hover lift, big bold figure */
+.widget.number-widget-box {
+  border: 1px solid #e3eaea;
+  border-left: 3px solid #0f8894;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffffff, #f7fbfb);
+  box-shadow: 0 1px 2px rgba(2, 47, 54, 0.05);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.widget.number-widget-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(2, 47, 54, 0.1);
+}
+.widget.number-widget-box .widget-title {
+  color: #5b6b6e;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.widget.number-widget-box .widget-body .number,
+.widget.number-widget-box .number-card .number {
+  font-size: 24px;
+  font-weight: 800;
+  color: #032f36;
+  letter-spacing: -0.02em;
+}
+
+/* chart + link widgets: match the card look */
+.widget.dashboard-widget-box,
+.widget.links-widget-box {
+  border: 1px solid #e3eaea;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(2, 47, 54, 0.05);
+}
+
+/* shortcut pills */
+.widget.shortcut-widget-box {
+  border: 1px solid #e3eaea;
+  border-radius: 10px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.widget.shortcut-widget-box:hover {
+  border-color: #0f8894;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(2, 47, 54, 0.08);
+}
+
 /* other website system pages (update password, message, 404):
    same sheet and the same gradient action button */
 .page_content .page-card { border: 1px solid #dfe9ea; border-radius: 12px; }
