@@ -31,6 +31,10 @@ def _weight_sales(company=None, eliminate_interco=False):
     if company:
         conditions += " and si.company = %(company)s"
         values["company"] = company
+    else:
+        # consolidated means LPPL + TTV, never stray/test companies
+        conditions += " and si.company in (%(lppl)s, %(ttv)s)"
+        values.update(lppl=LPPL, ttv=TTV)
     if eliminate_interco:
         conditions += (
             " and si.customer not in"
@@ -61,6 +65,10 @@ def monthly_weight_sales(company=None, eliminate_interco=False):
     if company:
         conditions += " and si.company = %(company)s"
         values["company"] = company
+    else:
+        # consolidated means LPPL + TTV, never stray/test companies
+        conditions += " and si.company in (%(lppl)s, %(ttv)s)"
+        values.update(lppl=LPPL, ttv=TTV)
     if eliminate_interco:
         conditions += (
             " and si.customer not in"
