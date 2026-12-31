@@ -1,6 +1,20 @@
+import re
+
 import frappe
 
 from lucro_branding.number_cards import LPPL, bank_rows
+
+
+def short_label(company, name):
+    """'Axis Bank CC 922030062320915' -> 'L · Axis CC ·0915'"""
+    n = re.sub(r"\bBank\b", "", name).strip()
+    n = re.sub(r"\s{2,}", " ", n)
+    digits = re.search(r"(\d{6,})", n)
+    if digits:
+        n = n.replace(digits.group(1), "·" + digits.group(1)[-4:])
+    if len(n) > 18:
+        n = n[:17] + "…"
+    return ("L · " if company == LPPL else "T · ") + n
 
 
 @frappe.whitelist()
@@ -33,9 +47,7 @@ def get_data(
                 limit_map[acc_name] = ba.sanctioned_limit
 
     for company, name, bal in rows:
-        prefix = "L · " if company == LPPL else "T · "
-        label = prefix + (name if len(name) <= 20 else name[:19] + "…")
-        labels.append(label)
+        labels.append(short_label(company, name))
         balances.append(round(bal / 1e5, 1))
         limits.append(round(-(limit_map.get(name) or 0) / 1e5, 1))
 

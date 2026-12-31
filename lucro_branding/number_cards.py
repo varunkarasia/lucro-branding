@@ -344,6 +344,7 @@ def bank_rows():
         where gle.company in (%(lppl)s, %(ttv)s)
           and gle.is_cancelled = 0
           and a.account_type in ('Bank', 'Cash')
+          and lower(a.account_name) not like '%%clearing%%'
         group by a.name
         having abs(bal) > 0.005
         order by bal
