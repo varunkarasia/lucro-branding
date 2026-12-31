@@ -49,10 +49,20 @@
       }
     }
   }
+  // Lucro Home gets the dashboard skin (colored KPI tiles, tinted canvas):
+  // tag the body whenever the route is on the workspace.
+  function dashClass() {
+    document.body.classList.toggle(
+      "lucro-dash",
+      /lucro-home/.test(window.location.pathname)
+    );
+  }
   function watchAppTitle() {
     renameApp();
+    dashClass();
     new MutationObserver(function () {
       renameApp();
+      dashClass();
     }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") {

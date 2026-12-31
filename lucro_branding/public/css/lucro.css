@@ -229,6 +229,113 @@ body.lucro-auth-split .navbar { display: none; }
   box-shadow: 0 1px 2px rgba(2, 47, 54, 0.05);
 }
 
+/* ============  Lucro Home dashboard skin (body.lucro-dash)  ============
+   Applied by lucro.js only on the Lucro Home workspace: tinted canvas,
+   tiered KPI tiles, unit suffixes — a dashboard, not a wall of cards. */
+
+body.lucro-dash .layout-main-section {
+  background: #edf4f4;
+  border-radius: 14px;
+  padding: 8px 18px 28px;
+}
+
+/* every KPI number bigger on the dashboard */
+body.lucro-dash .widget.number-widget-box .widget-body .number,
+body.lucro-dash .widget.number-widget-box .number-card .number {
+  font-size: 28px;
+}
+
+/* --- tier 1: Revenue — full-color teal gradient tiles --- */
+body.lucro-dash .widget.number-widget-box[data-widget-name^="Revenue"] {
+  background: linear-gradient(135deg, #0f8894 0%, #0a606a 70%);
+  border: 0;
+  box-shadow: 0 8px 22px rgba(10, 96, 106, 0.3);
+}
+body.lucro-dash .widget.number-widget-box[data-widget-name^="Revenue"] .widget-title {
+  color: rgba(255, 255, 255, 0.78);
+}
+body.lucro-dash .widget.number-widget-box[data-widget-name^="Revenue"] .number {
+  color: #fff !important;
+  font-size: 32px;
+}
+
+/* --- tier 2: EBITDA — deep navy tiles --- */
+body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA —"] {
+  background: linear-gradient(135deg, #0a3a42 0%, #032f36 70%);
+  border: 0;
+  box-shadow: 0 6px 18px rgba(3, 47, 54, 0.28);
+}
+body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA —"] .widget-title {
+  color: rgba(255, 255, 255, 0.72);
+}
+body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA —"] .number {
+  color: #fff !important;
+}
+body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA —"] .number::after {
+  content: " Cr";
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+/* --- tier 3: Margin — white tile, lime bar, % suffix --- */
+body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA Margin"] {
+  border-left-color: #a5c42f;
+}
+body.lucro-dash .widget.number-widget-box[data-widget-name^="EBITDA Margin"] .number::after {
+  content: "%";
+  font-size: 14px;
+  font-weight: 700;
+  color: #7a9410;
+  margin-left: 2px;
+}
+
+/* --- volume & price: unit suffixes --- */
+body.lucro-dash .widget.number-widget-box[data-widget-name^="Volume"] .number::after {
+  content: " MT";
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b6b6e;
+}
+body.lucro-dash .widget.number-widget-box[data-widget-name^="ASP"] .number::after {
+  content: " /MT";
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b6b6e;
+}
+
+/* --- working capital: payables flagged coral, approvals lime --- */
+body.lucro-dash .widget.number-widget-box[data-widget-name^="Payables"] {
+  border-left-color: #f8876e;
+}
+body.lucro-dash .widget.number-widget-box[data-widget-name^="Pending Approvals"] {
+  border-left-color: #a5c42f;
+}
+
+/* --- charts: white panels that pop off the tinted canvas --- */
+body.lucro-dash .widget.dashboard-widget-box {
+  background: #fff;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(2, 47, 54, 0.07);
+  padding: 6px 10px;
+}
+
+/* --- shortcuts: solid pills --- */
+body.lucro-dash .widget.shortcut-widget-box {
+  background: #fff;
+  border: 0;
+  box-shadow: 0 2px 8px rgba(2, 47, 54, 0.06);
+}
+body.lucro-dash .widget.shortcut-widget-box:hover {
+  box-shadow: 0 8px 18px rgba(15, 136, 148, 0.18);
+}
+
+/* headers sit directly on the canvas */
+body.lucro-dash .lucro-sec {
+  color: #04343c;
+}
+
 /* shortcut pills */
 .widget.shortcut-widget-box {
   border: 1px solid #e3eaea;
