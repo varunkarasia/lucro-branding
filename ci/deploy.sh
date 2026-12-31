@@ -90,6 +90,10 @@ step "roll the stack"
 run_ssh "set -e; cd $BENCH_DIR
   $COMPOSE up -d
   sleep 20
+  # the rebuilt image tracks the apps' version-16 branches, so the schema can
+  # move — migrate before anything touches the sites, or inserts hit missing
+  # tables (bit us 2027-01-01: tabSidebar Item)
+  docker exec frappe_docker-backend-1 bash -c 'cd /home/frappe/frappe-bench && bench --site all migrate' >/dev/null
   docker exec frappe_docker-backend-1 bash -c 'cd /home/frappe/frappe-bench && bench --site all clear-cache && bench --site all clear-website-cache' >/dev/null
   code=\$(curl -s -o /dev/null -w '%{http_code}' $SITE/api/method/ping)
   [ \"\$code\" = 200 ] || { echo \"ping returned \$code\"; exit 1; }
