@@ -24,6 +24,43 @@
     }
   })();
 
+  // The desk sidebar header and app switcher show the installed app's own
+  // title ("ERPNext") — present it as Lucro ERP. The title arrives with
+  // frappe.boot and re-renders on navigation, so watch the DOM.
+  function renameApp(root) {
+    (root || document)
+      .querySelectorAll(
+        ".body-sidebar .header-title, .app-switcher-dropdown .app-title, .navbar .app-title"
+      )
+      .forEach(function (el) {
+        if (el.textContent.trim() === "ERPNext") el.textContent = "Lucro ERP";
+      });
+    if (window.frappe && frappe.boot) {
+      (frappe.boot.app_data || []).forEach(function (a) {
+        if (a.app_title === "ERPNext") a.app_title = "Lucro ERP";
+      });
+      if (
+        frappe.boot.apps_data &&
+        Array.isArray(frappe.boot.apps_data.apps)
+      ) {
+        frappe.boot.apps_data.apps.forEach(function (a) {
+          if (a.app_title === "ERPNext") a.app_title = "Lucro ERP";
+        });
+      }
+    }
+  }
+  function watchAppTitle() {
+    renameApp();
+    new MutationObserver(function () {
+      renameApp();
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", watchAppTitle);
+  } else {
+    watchAppTitle();
+  }
+
   // Split login, same as the other Lucro apps: teal hero on the left,
   // the sign-in card on the white right half. CSS lives in lucro.css.
   function loginHero() {
