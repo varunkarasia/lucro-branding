@@ -54,7 +54,7 @@
   function dashClass() {
     document.body.classList.toggle(
       "lucro-dash",
-      /lucro-home/.test(window.location.pathname)
+      /\/(lucro-home|approvals)$/.test(window.location.pathname)
     );
   }
   // The widget DOM carries only random ids, so classify KPI tiles by their
@@ -85,7 +85,13 @@
                         ? "bank"
                         : /^OD\/CC/.test(t)
                           ? "od"
-                          : "";
+                          : /^Open Approvals/.test(t)
+                            ? "good"
+                            : /^(Waiting|Oldest)/.test(t)
+                              ? "warn"
+                              : /^Cleared Today/.test(t)
+                                ? "ok"
+                                : "";
         if (cls) el.classList.add("lucro-tile-" + cls);
         el.setAttribute("data-lucro-tile", cls || "plain");
       });
@@ -95,7 +101,9 @@
   // it reloads the page.
   function controlBar() {
     var existing = document.getElementById("lucro-period");
-    if (!document.body.classList.contains("lucro-dash")) {
+    // the filter bar belongs to Lucro Home only — approval queues are
+    // not period-scoped
+    if (!/\/lucro-home$/.test(window.location.pathname)) {
       if (existing) existing.remove();
       return;
     }

@@ -333,6 +333,64 @@ COGS_NAMES = ("cost of goods", "purchas", "raw material", "material consum",
               "opening stock", "closing stock", "stock adj")
 
 
+# ---------- approver dashboard ----------
+
+def _wf_conditions(values):
+    """Scope Workflow Actions to the session user where the schema allows."""
+    cond = ""
+    if frappe.db.has_column("Workflow Action", "user") and frappe.session.user != "Administrator":
+        cond = " and user = %(user)s"
+        values["user"] = frappe.session.user
+    return cond
+
+
+@frappe.whitelist()
+def approvals_open():
+    values = {}
+    cond = _wf_conditions(values)
+    return frappe.db.sql(
+        f"select count(*) from `tabWorkflow Action` where status = 'Open' {cond}", values
+    )[0][0]
+
+
+@frappe.whitelist()
+def approvals_open_3d():
+    from frappe.utils import add_days
+
+    values = {"cutoff": add_days(nowdate(), -3)}
+    cond = _wf_conditions(values)
+    return frappe.db.sql(
+        f"""select count(*) from `tabWorkflow Action`
+            where status = 'Open' and date(creation) <= %(cutoff)s {cond}""",
+        values,
+    )[0][0]
+
+
+@frappe.whitelist()
+def approvals_done_today():
+    values = {"today": nowdate()}
+    cond = _wf_conditions(values)
+    return frappe.db.sql(
+        f"""select count(*) from `tabWorkflow Action`
+            where status != 'Open' and date(modified) = %(today)s {cond}""",
+        values,
+    )[0][0]
+
+
+@frappe.whitelist()
+def approvals_oldest_days():
+    values = {}
+    cond = _wf_conditions(values)
+    oldest = frappe.db.sql(
+        f"select min(creation) from `tabWorkflow Action` where status = 'Open' {cond}", values
+    )[0][0]
+    if not oldest:
+        return 0
+    from frappe.utils import date_diff
+
+    return date_diff(nowdate(), oldest)
+
+
 def bank_rows():
     """[(company, account_name, balance INR)] for Bank/Cash GL accounts,
     as of today (point-in-time, not period-filtered)."""

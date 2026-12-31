@@ -347,6 +347,29 @@ body.lucro-dash .widget.number-widget-box.lucro-tile-od {
   border-left-color: #f8876e;
 }
 
+/* approver dashboard tiles: hero count, warning, cleared */
+body.lucro-dash .widget.number-widget-box.lucro-tile-good {
+  background: linear-gradient(135deg, #0f8894 0%, #0a606a 70%);
+  border: 0;
+  box-shadow: 0 8px 22px rgba(10, 96, 106, 0.3);
+}
+body.lucro-dash .widget.number-widget-box.lucro-tile-good .widget-title {
+  color: rgba(255, 255, 255, 0.78);
+}
+body.lucro-dash .widget.number-widget-box.lucro-tile-good .number {
+  color: #fff !important;
+  font-size: 32px;
+}
+body.lucro-dash .widget.number-widget-box.lucro-tile-warn {
+  border-left-color: #f8876e;
+}
+body.lucro-dash .widget.number-widget-box.lucro-tile-warn .number {
+  color: #c2492e;
+}
+body.lucro-dash .widget.number-widget-box.lucro-tile-ok {
+  border-left-color: #a5c42f;
+}
+
 /* the period + branch filter bar */
 body.lucro-dash #lucro-period {
   display: flex;
