@@ -1,0 +1,14 @@
+# Lucro: survive host reboots. docker update is lost on container
+# recreation, so the policy lives here; include this file in every
+# docker compose command for this project.
+services:
+  backend:      { restart: unless-stopped }
+  frontend:     { restart: unless-stopped }
+  queue-short:  { restart: unless-stopped }
+  queue-long:   { restart: unless-stopped }
+  scheduler:    { restart: unless-stopped }
+  websocket:    { restart: unless-stopped }
+  db:           { restart: unless-stopped }
+  redis-cache:  { restart: unless-stopped }
+  redis-queue:  { restart: unless-stopped }
+  proxy:        { restart: unless-stopped }
