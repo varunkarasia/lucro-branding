@@ -13,10 +13,10 @@ app_logo_url = "/assets/lucro_branding/images/lucro-logo.png"
 # cache headers, so without this browsers keep stale styles indefinitely.
 extend_bootinfo = ["lucro_branding.boot.extend_bootinfo"]
 
-app_include_css = ["/assets/lucro_branding/css/lucro.css?v=15"]
-web_include_css = ["/assets/lucro_branding/css/lucro.css?v=14"]
-app_include_js = ["/assets/lucro_branding/js/lucro.js?v=15"]
-web_include_js = ["/assets/lucro_branding/js/lucro.js?v=15"]
+app_include_css = ["/assets/lucro_branding/css/lucro.css?v=16"]
+web_include_css = ["/assets/lucro_branding/css/lucro.css?v=16"]
+app_include_js = ["/assets/lucro_branding/js/lucro.js?v=16"]
+web_include_js = ["/assets/lucro_branding/js/lucro.js?v=16"]
 
 # Login page + navbar branding
 website_context = {

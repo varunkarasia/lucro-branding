@@ -164,11 +164,38 @@
     });
   }
 
+  // The v16 dock (leftmost icon rail) has no labels and clips overflow,
+  // so icons are unidentifiable. Fixed-position tooltip beside the rail.
+  function dockTips() {
+    if (window.__lucroDockTip) return;
+    window.__lucroDockTip = true;
+    var tip = document.createElement("div");
+    tip.className = "lucro-dock-tip";
+    document.body.appendChild(tip);
+    document.addEventListener("mouseover", function (e) {
+      var it =
+        e.target.closest &&
+        e.target.closest(".dock .dock-item, .dock .shell-header");
+      var label =
+        it && (it.getAttribute("aria-label") || it.getAttribute("title"));
+      if (!label) {
+        tip.style.display = "none";
+        return;
+      }
+      var r = it.getBoundingClientRect();
+      tip.textContent = label;
+      tip.style.display = "block";
+      tip.style.top = r.top + r.height / 2 + "px";
+      tip.style.left = r.right + 10 + "px";
+    });
+  }
+
   function watchAppTitle() {
     renameApp();
     dashClass();
     tagTiles();
     controlBar();
+    dockTips();
     new MutationObserver(function () {
       renameApp();
       dashClass();

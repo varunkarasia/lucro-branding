@@ -548,3 +548,21 @@ body.lucro-dash .lucro-sec {
   transform: translateY(-1px);
   text-decoration: none;
 }
+
+/* label pill for the icon-only dock rail (shown by dockTips in lucro.js) */
+.lucro-dock-tip {
+  position: fixed;
+  display: none;
+  transform: translateY(-50%);
+  background: #022f36;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(2, 47, 54, 0.35);
+  letter-spacing: 0.01em;
+}
