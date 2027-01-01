@@ -239,6 +239,13 @@ body.lucro-dash .layout-main-section {
   padding: 8px 18px 28px;
 }
 
+/* v16 clamps every form section to a 900px column centered in the page,
+   which reads as "everything floats in the middle" on wide monitors.
+   Restore the wide, left-flowing data-entry layout. */
+.form-layout .section-body {
+  max-width: none !important;
+}
+
 /* use the whole screen: the workspace is otherwise clamped to a narrow
    centered column, leaving a sea of blank space on wide monitors */
 body.lucro-dash #page-Workspaces .container,
