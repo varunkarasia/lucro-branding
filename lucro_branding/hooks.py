@@ -15,8 +15,8 @@ extend_bootinfo = ["lucro_branding.boot.extend_bootinfo"]
 
 app_include_css = ["/assets/lucro_branding/css/lucro.css?v=16"]
 web_include_css = ["/assets/lucro_branding/css/lucro.css?v=16"]
-app_include_js = ["/assets/lucro_branding/js/lucro.js?v=16"]
-web_include_js = ["/assets/lucro_branding/js/lucro.js?v=16"]
+app_include_js = ["/assets/lucro_branding/js/lucro.js?v=17"]
+web_include_js = ["/assets/lucro_branding/js/lucro.js?v=17"]
 
 # Login page + navbar branding
 website_context = {

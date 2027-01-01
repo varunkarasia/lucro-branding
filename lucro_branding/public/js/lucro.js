@@ -164,6 +164,25 @@
     });
   }
 
+  // One front door (preprod trial): a bare /desk always lands on Lucro
+  // Home; pure approvers land on the Approvals desk. Stops the desk from
+  // reopening whatever app someone wandered into last.
+  function landing() {
+    if (!/preprod/.test(location.host)) return;
+    var p = location.pathname;
+    if (p !== "/desk" && p !== "/desk/") return;
+    var roles = (window.frappe && frappe.user_roles) || [];
+    var isAdmin = roles.indexOf("System Manager") !== -1;
+    var approver =
+      !isAdmin &&
+      roles.some(function (r) {
+        return r.indexOf("Approver") !== -1;
+      });
+    window.location.replace(
+      approver ? "/desk/lucro/approvals" : "/desk/lucro/lucro-home"
+    );
+  }
+
   // The v16 dock (leftmost icon rail) has no labels and clips overflow,
   // so icons are unidentifiable. Fixed-position tooltip beside the rail.
   function dockTips() {
@@ -196,6 +215,7 @@
     tagTiles();
     controlBar();
     dockTips();
+    landing();
     new MutationObserver(function () {
       renameApp();
       dashClass();
